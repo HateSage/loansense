@@ -1,7 +1,6 @@
 # LoanSense — borrow with sense, clear your debt
 
-An AI debt-escape agent for Nigerian loan-app borrowers, built for
-**Zura Hack: Beta Edition** (AI and agents + Fintech tracks).
+An AI debt-escape agent for Nigerian loan-app borrowers.
 
 Nigerian loan apps publish APRs of roughly **195–360%**, deduct fees so
 you receive far less than the headline, demand contacts/photos access,
@@ -73,12 +72,12 @@ Static files only, so it deploys as-is to GitHub Pages.
 - **0:55** Load fairer offer → BORROW WITH SENSE, 39% annualised. "LoanSense is not anti-loan. It is anti-trap."
 - **1:10** Payoff Plan tab, sample debts → debt-free in 8 months, saves ₦151,022 vs minimums; chart: gold bars refuse to fall.
 - **1:40** Payoff order + month-by-month split; copy the lender payment-plan message; show FCCPC complaint draft.
-- **1:55** Close: "Borrow with sense. Clear your debt." #zurahack
+- **1:55** Close: "Borrow with sense. Clear your debt."
 
 ## Tech & credits
 
-Vanilla HTML/CSS/JavaScript, zero dependencies. Built during Zura Hack
-(7–20 Dec 2026) with AI assistance (Muse) for code and copy; all
+Vanilla HTML/CSS/JavaScript, zero dependencies. Built with AI
+assistance (Muse) for code and copy; all
 financial maths is deterministic and covered by automated tests.
 Sample lenders are fictional. Regulatory references: FCCPC digital
 money lenders register (fccpc.gov.ng/registration-of-digital-money-lenders)
