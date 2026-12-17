@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoanSense — borrow with sense, clear your debt</title>
+<meta name="description" content="AI debt-escape agent for Nigerian loan-app borrowers: check an offer's true cost before you borrow, and plan your way out of debt.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true">C</span><span>LoanSense</span></div>
+    <h1>Borrow with sense.<br><span class="accent">Clear your debt.</span></h1>
+    <p class="sub">An AI debt-escape agent for Nigerian loan-app borrowers. Paste an offer before you accept it — or load your debts and get a payoff plan with a debt-free date.</p>
+    <div class="langtoggle" role="group" aria-label="Explanation language">
+      <button id="langEn" class="on" type="button">English</button>
+      <button id="langPidgin" type="button">Pidgin</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" aria-label="Modes">
+    <button id="tabBorrow" class="tab on" type="button">1 · Before you borrow</button>
+    <button id="tabPlan" class="tab" type="button">2 · Payoff Plan</button>
+  </nav>
+
+  <!-- BORROW MODE -->
+  <section id="borrowMode">
+    <div class="card">
+      <h2>Paste the loan offer</h2>
+      <p class="hint">Copy the offer text from the app/SMS. LoanSense reads the amount, fees, tenor and permissions — nothing leaves your phone.</p>
+      <div class="row">
+        <button id="sampleTrap" class="chip danger" type="button">Load trap offer (sample)</button>
+        <button id="sampleFair" class="chip ok" type="button">Load fairer offer (sample)</button>
+      </div>
+      <textarea id="offerText" rows="6" placeholder="e.g. Get ₦50,000 in 5 minutes! Repay ₦65,000 in 7 days…"></textarea>
+      <label class="field">Your monthly income (₦, optional — for affordability check)
+        <input id="income" type="number" inputmode="numeric" value="150000" min="0">
+      </label>
+      <button id="analyseBtn" class="primary" type="button">Check this offer</button>
+    </div>
+    <div id="borrowResult" aria-live="polite"></div>
+  </section>
+
+  <!-- PLAN MODE -->
+  <section id="planMode" hidden>
+    <div class="card">
+      <h2>Your debts</h2>
+      <p class="hint">Use nicknames, not real account details. LoanSense compares avalanche (highest rate first), snowball (smallest balance first) and paying minimums only.</p>
+      <div id="debtRows"></div>
+      <div class="row">
+        <button id="addDebt" class="chip" type="button">+ Add debt</button>
+        <button id="sampleDebts" class="chip ok" type="button">Load sample debts</button>
+      </div>
+      <label class="field">Amount you can pay towards debt every month (₦)
+        <input id="budget" type="number" inputmode="numeric" value="45000" min="0">
+      </label>
+      <button id="planBtn" class="primary" type="button">Build my Payoff Plan</button>
+    </div>
+    <div id="planResult" aria-live="polite"></div>
+
+    <div class="card" id="draftCard">
+      <h2>Agent drafts</h2>
+      <p class="hint">LoanSense never advises running from a legitimate debt. It helps you pay it off — and pushes back if a lender harasses you.</p>
+      <h3>Payment-plan message to a lender</h3>
+      <textarea id="restructureText" rows="8" readonly></textarea>
+      <button class="chip copy" data-copy="restructureText" type="button">Copy message</button>
+      <h3>FCCPC complaint — harassment / contact-shaming</h3>
+      <textarea id="fccpcText" rows="10" readonly></textarea>
+      <button class="chip copy" data-copy="fccpcText" type="button">Copy complaint</button>
+      <h3>Evidence checklist</h3>
+      <ul class="checklist">
+        <li>Screenshots of shaming messages / threats, with dates and numbers visible</li>
+        <li>Call logs showing calls to you and to your contacts</li>
+        <li>Loan terms you accepted, amount received, repayment receipts</li>
+        <li>Names/numbers of agents who contacted third parties</li>
+      </ul>
+      <p class="hint">Check any lender on the official register before borrowing:
+        <a href="https://fccpc.gov.ng/registration-of-digital-money-lenders" target="_blank" rel="noopener">FCCPC digital money lenders register</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>How LoanSense works:</strong> parse the offer → extract money, tenor and permissions → compute true cost → flag traps → plan payoff → draft your next message. Deterministic rules in code; no data leaves your device.</p>
+    <p class="disclaimer">LoanSense is an educational tool, not financial or legal advice. Annualised cost is a simple annualisation of the loan's total cost over its tenor. Always confirm terms with the lender and check the FCCPC register.</p>
+    <p class="credit">Built for Zura Hack: Beta Edition · AI and agents + Fintech tracks · Sample lenders are fictional.</p>
+  </footer>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
